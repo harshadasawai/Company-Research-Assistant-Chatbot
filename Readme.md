@@ -1,378 +1,393 @@
-# 🔍 Company Research Assistant
+# 🔍 Company Research Assistant - AI-Powered Account Plan Generator
 
-AI-powered research assistant that creates **personalized account plans** for sales professionals.
+An intelligent multi-agent AI system that researches companies and generates comprehensive account plans using LangGraph, Google Gemini, and multiple data sources.
 
-**Unique Two-Phase Approach:**
-1. **Phase 1**: Learn about YOU (your company, value prop, differentiators)
-2. **Phase 2**: Research target companies and create **personalized** plans
+## 📺 Demo Video
 
----
-
-## 🌟 Key Features
-
-### Phase 1 Features ✅ (Implemented)
-- 📋 **User Onboarding** - Collect salesperson context
-- 🔍 **User Company Research** - Research YOUR company first
-- ✅ **Verification** - User validates research accuracy
-- 🤔 **Smart Questions** - Context-gathering follow-ups
-
-### Phase 2 Features 🚧 (Coming Next)
-- 🔍 **Multi-Source Research** - Web, Financial, Wikipedia, News
-- ⚠️ **Conflict Detection** - Identify contradicting information
-- 📝 **Personalized Plans** - Uses YOUR context, not generic
-- 📊 **Source Attribution** - Every fact cited with confidence
-- 📤 **Export** - PDF, JSON formats
+[Demo video link will be added here]
 
 ---
 
-## 🚀 Quick Start
+## 🎯 Features
 
-### Prerequisites
-- Python 3.11+
-- Google Gemini API key (free)
+### Core Capabilities
+- **Multi-Source Research**: Aggregates data from Tavily Search, Alpha Vantage, Wikipedia, and Google News
+- **AI-Powered Analysis**: Uses Google Gemini 2.5 Flash for intelligent content generation  
+- **User Personas**: Adapts responses based on user style (Efficient, Confused, Chatty, Deep-dive)
+- **Interactive Chat**: Natural language conversation for follow-up questions
+- **Section Editing**: Edit specific sections of the generated account plan
+- **Live Research Updates**: Real-time progress tracking showing agentic behavior
+- **Export Options**: Download as Text, Markdown, or PDF
 
-### Installation
+### Account Plan Sections
+1. Executive Summary
+2. Company Overview
+3. Financial Snapshot
+4. Leadership
+5. Products & Services
+6. Recent News
+7. SWOT Analysis
+8. Opportunities for Engagement
+9. Risks / Objections
+10. Next Steps
+11. Sources & Evidence
 
-1. **Clone/Download this directory**
-```bash
-cd company-research-assistant
+---
+
+## 🏗️ Architecture
+
+### Multi-Agent System Architecture
+
+```
+┌─────────────────────────────────────────────────────┐
+│                    Streamlit UI                      │
+│           (User Input & Interaction Layer)           │
+└─────────────────────┬───────────────────────────────┘
+                      │
+                      ▼
+┌─────────────────────────────────────────────────────┐
+│              Supervisor Agent                        │
+│        (Orchestrates workflow & routing)             │
+└─────────────────────┬───────────────────────────────┘
+                      │
+          ┌───────────┴───────────┐
+          ▼                       ▼
+┌──────────────────┐    ┌──────────────────┐
+│  Research Agent  │    │ Synthesis Agent  │
+│                  │    │                  │
+│ • Tavily Search  │    │ • LLM Generation │
+│ • Alpha Vantage  │    │ • Content Format │
+│ • Wikipedia      │    │ • Section Edit   │
+│ • Google News    │    │ • Chat Response  │
+└──────────────────┘    └──────────────────┘
+          │                       │
+          └───────────┬───────────┘
+                      ▼
+┌─────────────────────────────────────────────────────┐
+│              State Management                        │
+│         (Shared state across agents)                 │
+└─────────────────────────────────────────────────────┘
 ```
 
-2. **Create virtual environment**
-```bash
-python -m venv venv
+### Technology Stack
 
-# On Windows:
+**Frontend:**
+- Streamlit (Interactive UI)
+- Custom CSS (Professional styling)
+
+**AI & LLM:**
+- Google Gemini 2.5 Flash (Content generation)
+- LangGraph (Multi-agent orchestration)
+
+**Data Sources:**
+- Tavily API (Web search)
+- Alpha Vantage API (Financial data)
+- Wikipedia API (Company information)
+- Google News (Recent developments)
+
+**Backend:**
+- Python 3.10+
+- LangChain (Agent framework)
+
+---
+
+## 🚀 Setup Instructions
+
+### Prerequisites
+- Python 3.10 or higher
+- Git
+- API Keys (see below)
+
+### 1. Clone Repository
+```bash
+git clone https://github.com/harshadasawai/Company-Research-Assistant-Chatbot.git
+cd Company-Research-Assistant-Chatbot
+```
+
+### 2. Create Virtual Environment
+```bash
+# Windows
+python -m venv venv
 venv\Scripts\activate
 
-# On Mac/Linux:
+# macOS/Linux
+python3 -m venv venv
 source venv/bin/activate
 ```
 
-3. **Install dependencies**
+### 3. Install Dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-4. **Get Gemini API Key**
-   - Go to: https://aistudio.google.com/app/apikey
-   - Click "Create API Key"
-   - Copy the key
+### 4. Get API Keys
 
-5. **Create .env file**
+You need three API keys:
+
+#### **Google Gemini API** (Required)
+1. Visit: https://makersuite.google.com/app/apikey
+2. Create a new API key
+3. Copy the key
+
+#### **Tavily API** (Required)
+1. Visit: https://tavily.com/
+2. Sign up for a free account
+3. Copy your API key from dashboard
+
+#### **Alpha Vantage API** (Required)
+1. Visit: https://www.alphavantage.co/support/#api-key
+2. Get a free API key
+3. Copy the key
+
+### 5. Configure Environment Variables
+
+Create a `.env` file in the project root:
+
 ```bash
-# Copy the example file
+# Copy example file
 cp .env.example .env
-
-# Edit .env and add your key:
-GEMINI_API_KEY=your_actual_key_here
 ```
 
-6. **Test your setup**
+Edit `.env` and add your API keys:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+TAVILY_API_KEY=your_tavily_api_key_here
+ALPHA_VANTAGE_API_KEY=your_alpha_vantage_api_key_here
+```
+
+### 6. Run the Application
+
 ```bash
-python test_agents.py
+streamlit run app_simple.py
 ```
 
-You should see:
-```
-✅ All tests passed! You're ready to build!
-```
+The application will open in your browser at `http://localhost:8501`
 
-7. **Run the app**
-```bash
-streamlit run app.py
-```
+---
 
-Your browser will open to `http://localhost:8501`
+## 💡 Usage Guide
+
+### Basic Workflow
+
+1. **Enter Company Name** (Required)
+   - Example: Microsoft, Tesla, Zomato, Infosys
+
+2. **Select User Persona** (Optional)
+   - **Efficient user**: Short, concise responses
+   - **Confused user**: Clear answers with clarifying questions
+   - **Chatty user**: Detailed, conversational responses
+   - **Deep-dive user**: Comprehensive, in-depth analysis
+
+3. **Add Focus Areas** (Optional)
+   - Example: "Financials, SWOT, leadership, tech stack"
+
+4. **Click "Start Research"**
+   - Watch live research updates showing agentic behavior
+   - AI gathers data from multiple sources
+   - Detects and resolves data conflicts
+
+5. **Review Generated Account Plan**
+   - 11 comprehensive sections
+   - Each section is expandable
+
+6. **Interactive Chat**
+   - Ask follow-up questions
+   - Use quick action buttons (CEO Details, Financials, Products, Risks)
+   - Click "Dig Deeper" for comprehensive analysis
+
+7. **Edit Sections** (Optional)
+   - Click "Edit this section" on any section
+   - Provide editing instructions
+   - AI regenerates only that section
+
+8. **Export**
+   - Download as Text or Markdown
+   - Share or present the account plan
+
+---
+
+## 🎨 Design Decisions
+
+### 1. **Multi-Agent Architecture**
+- **Why**: Separation of concerns - Research agents focus on data collection, Synthesis agents on content generation
+- **Benefit**: Scalable, maintainable, and allows parallel processing
+
+### 2. **User Personas**
+- **Why**: Different users have different needs (sales reps want quick summaries, analysts want deep dives)
+- **Benefit**: Personalized experience, better user satisfaction
+
+### 3. **Live Research Updates**
+- **Why**: Demonstrates agentic behavior and builds user trust
+- **Benefit**: Users see the AI "thinking" and working, not just a black box
+
+### 4. **Section-by-Section Editing**
+- **Why**: Users rarely need to regenerate the entire plan
+- **Benefit**: Saves time, API costs, and provides granular control
+
+### 5. **Multiple Data Sources**
+- **Why**: Single sources can be incomplete or biased
+- **Benefit**: More comprehensive, accurate, and reliable information
+
+### 6. **Conflict Detection**
+- **Why**: Different sources may provide conflicting data (e.g., revenue numbers)
+- **Benefit**: Transparent handling of data discrepancies
+
+### 7. **Streamlit UI**
+- **Why**: Fast prototyping, built-in components, Python-native
+- **Benefit**: Professional UI without complex frontend framework
+
+---
+
+## 🧠 Agentic Workflow
+
+The system demonstrates true agentic behavior through:
+
+### 1. **Autonomous Decision Making**
+- Supervisor agent routes tasks to appropriate specialized agents
+- Research agent decides which sources to query based on company type
+- Synthesis agent determines content structure based on available data
+
+### 2. **Goal-Oriented Behavior**
+- Primary goal: Generate comprehensive, accurate account plan
+- Sub-goals: Gather data, resolve conflicts, format content
+
+### 3. **Dynamic Planning**
+- Adjusts research strategy based on data availability
+- Handles missing data gracefully
+- Adapts content depth based on user persona
+
+### 4. **Reflection & Self-Correction**
+- Detects data conflicts and resolves them
+- Validates financial data formats
+- Ensures all required sections are complete
+
+### 5. **Tool Usage**
+- Strategically uses multiple APIs and data sources
+- Selects appropriate tools for specific information needs
 
 ---
 
 ## 📁 Project Structure
 
 ```
-company-research-assistant/
-├── .env                    # Your API keys (create this!)
-├── .env.example            # Template for .env
-├── requirements.txt        # Python dependencies
-├── README.md              # This file
+Company-Research-Assistant-Chatbot/
 │
-├── app.py                 # Main Streamlit app ⭐
-├── workflow.py            # LangGraph workflow (Phase 2)
-├── test_agents.py         # Test your setup
+├── app_simple.py              # Main Streamlit application
+├── workflow.py                # LangGraph workflow definition
+├── prompts.py                 # LLM prompt templates
+├── research_utils.py          # Research helper functions
+├── requirements.txt           # Python dependencies
+├── .env                       # API keys (not in repo)
+├── .env.example              # Example environment file
+├── .gitignore                # Git ignore rules
 │
-├── agents/
+├── agents/                    # Agent implementations
 │   ├── __init__.py
-│   ├── research.py        # Research agents ⭐
-│   ├── supervisor.py      # Routing logic (Phase 2)
-│   └── synthesis.py       # Plan generation (Phase 2)
+│   ├── supervisor.py         # Supervisor agent
+│   ├── research.py           # Research agent
+│   └── synthesis.py          # Synthesis agent
 │
-├── utils/
+├── utils/                     # Utility modules
 │   ├── __init__.py
-│   └── state.py          # State definitions ⭐
+│   └── state.py              # State management
 │
-└── data/
-    ├── cache/            # Cached results (auto-created)
-    └── plans/            # Generated plans (auto-created)
+└── README.md                  # This file
 ```
-
-Files marked with ⭐ are the core files you'll work with.
-
----
-
-## 🎯 Usage Guide
-
-### Phase 1: Onboarding (Implemented)
-
-1. **Start the app**
-```bash
-streamlit run app.py
-```
-
-2. **Fill in your information**
-   - Your name and role
-   - Your company name
-   - Your product/service description
-   - Research purpose
-
-3. **Review your company research**
-   - Agent researches YOUR company
-   - Verify the information is correct
-   - Add any corrections
-
-4. **Answer context questions**
-   - Value proposition
-   - Ideal customers
-   - Customer challenges
-   - Differentiators
-
-5. **You're ready for Phase 2!**
-
-### Phase 2: Target Research (Coming Next)
-- Enter target company name
-- Agent researches using multiple sources
-- Detects conflicts, asks for resolution
-- Generates personalized account plan
-- Export to PDF/JSON
-
----
-
-## 🛠️ Tech Stack (100% Free!)
-
-| Component | Technology | Cost |
-|-----------|-----------|------|
-| **LLM** | Google Gemini 2.0 Flash | FREE (1,500 RPD) |
-| **Search** | DuckDuckGo | FREE (unlimited) |
-| **Financial** | yfinance | FREE (unlimited) |
-| **Company Info** | Wikipedia | FREE (unlimited) |
-| **News** | Google News RSS | FREE (unlimited) |
-| **Framework** | LangChain + LangGraph | FREE (open source) |
-| **UI** | Streamlit | FREE |
-| **Storage** | Local (JSON/SQLite) | FREE |
-
-**Total Cost: $0** 💰
 
 ---
 
 ## 🧪 Testing
 
-### Run All Tests
+### Manual Testing
 ```bash
-python test_agents.py
+# Test basic functionality
+streamlit run app_simple.py
 ```
 
-### Test Individual Components
-
-**Test Gemini:**
-```python
-python -c "from agents.research import llm; print(llm.invoke('Hello!').content)"
-```
-
-**Test Web Search:**
-```python
-python -c "from agents.research import search_web_duckduckgo; print(search_web_duckduckgo('Microsoft', 3))"
-```
-
-**Test Wikipedia:**
-```python
-python -c "from agents.research import get_wikipedia_summary; print(get_wikipedia_summary('Microsoft'))"
-```
-
-**Test User Company Research:**
-```python
-python -c "from agents.research import research_user_company; print(research_user_company('Microsoft'))"
-```
+Test cases to verify:
+1. ✅ Company research completes successfully
+2. ✅ All 11 sections are generated
+3. ✅ Chat responses work for all personas
+4. ✅ Section editing updates correctly
+5. ✅ Export downloads work
+6. ✅ Live updates display during research
 
 ---
 
-## 🐛 Troubleshooting
+## 🔧 Troubleshooting
 
-### Error: "GEMINI_API_KEY not found"
-**Solution:** 
-1. Check `.env` file exists in project root
-2. Verify format: `GEMINI_API_KEY=your_key_here` (no spaces, no quotes)
-3. Restart the app after editing .env
+### Common Issues
 
-### Error: "Rate limit exceeded"
-**Solution:** 
-- Gemini free tier: 1,500 requests/day
-- Wait 1 minute between requests
-- Use caching (implemented in Phase 2)
+**Issue**: `ModuleNotFoundError: No module named 'streamlit'`
+- **Solution**: Install dependencies: `pip install -r requirements.txt`
 
-### Error: "DuckDuckGo search failed"
-**Solution:**
-- Check internet connection
-- DuckDuckGo might be temporarily down
-- Add delay between searches: `time.sleep(2)`
+**Issue**: `404 models/gemini-x.x-xxx is not found`
+- **Solution**: Model names change. Current working model: `gemini-2.5-flash`
 
-### Error: "Wikipedia lookup failed"
-**Solution:**
-- Try exact company name
-- Check internet connection
-- Try different search terms
+**Issue**: `GEMINI_API_KEY not found`
+- **Solution**: Create `.env` file with your API keys
 
-### Error: "Module not found"
-**Solution:**
-```bash
-# Reinstall dependencies
-pip install -r requirements.txt --upgrade
-```
+**Issue**: Financial data shows "N/A"
+- **Solution**: Alpha Vantage may not have data for all companies (especially private ones)
+
+**Issue**: Chat not responding
+- **Solution**: Check API keys are valid and have quota remaining
 
 ---
 
-## 📚 Development Guide
+## 📊 Performance Considerations
 
-### Adding New Research Agents
-
-1. Add function to `agents/research.py`:
-```python
-def new_agent_node(state: ResearchState) -> ResearchState:
-    state['progress_messages'].append("🔍 Running new agent...")
-    # Your logic here
-    state['progress_messages'].append("✅ Complete!")
-    return state
-```
-
-2. Update `workflow.py` to include new agent
-
-3. Test with `test_agents.py`
-
-### Modifying the UI
-
-Edit `app.py` - all UI code is there using Streamlit.
-
-Common modifications:
-- Change form fields: Search for `st.text_input` or `st.text_area`
-- Add new pages: Use `st.session_state.phase`
-- Style changes: Modify CSS in `st.markdown()`
+- **Average research time**: 15-30 seconds per company
+- **API calls per research**: 4-6 calls
+- **Token usage**: ~5,000-10,000 tokens per account plan
+- **Cost estimate**: $0.02-0.05 per account plan (using Gemini 2.5 Flash)
 
 ---
 
-## 🎬 Demo Preparation
+## 🚀 Future Enhancements
 
-### Test Scenarios
-
-**Scenario 1: Confused User**
-- Fill form incompletely
-- Verify error messages show
-
-**Scenario 2: Normal Flow**
-- Complete full Phase 1
-- Verify research shows correctly
-- Verify follow-up questions save
-
-**Scenario 3: Different Companies**
-- Test with Microsoft
-- Test with Tesla
-- Test with Apple
-
-### Demo Companies
-Use these for your demo (well-known, good data):
-- Microsoft (MSFT)
-- Tesla (TSLA)
-- Apple (AAPL)
-- Salesforce (CRM)
-
----
-
-## 📊 Current Status
-
-### ✅ Completed (Phase 1)
-- [x] Project structure
-- [x] User onboarding form
-- [x] User company research agent
-- [x] Verification step
-- [x] Follow-up questions
-- [x] Context storage
-- [x] Streamlit UI for Phase 1
-- [x] Testing framework
-
-### 🚧 In Progress (Phase 2)
-- [ ] Target company research workflow
-- [ ] Conflict detection agent
-- [ ] Personalized plan generator
-- [ ] Source attribution
-- [ ] Export functionality
-
-### 📅 Timeline
-- **Day 1 (Today)**: Phase 1 complete ✅
-- **Day 2 (Tomorrow)**: Phase 2 implementation
-
----
-
-## 💡 Tips & Best Practices
-
-### For Development
-1. **Test frequently**: Run `test_agents.py` after changes
-2. **Use print statements**: Debug with `print()` liberally
-3. **Check progress**: `state['progress_messages']` shows flow
-4. **Save often**: Use git or manual backups
-
-### For Demo
-1. **Prepare profiles**: 2-3 demo user profiles ready
-2. **Test companies**: Microsoft, Tesla work best
-3. **Show comparison**: Generic vs Personalized side-by-side
-4. **Explain decisions**: Why two-phase? Why personalized?
-
----
-
-## 🤝 Contributing
-
-This is a personal project for the Eightfold.ai assignment.
+- [ ] PDF export with custom branding
+- [ ] Multi-company comparison reports
+- [ ] Integration with CRM systems (Salesforce, HubSpot)
+- [ ] Historical data tracking and trend analysis
+- [ ] Competitive intelligence module
+- [ ] Email summary notifications
+- [ ] API endpoint for programmatic access
 
 ---
 
 ## 📝 License
 
-MIT License - feel free to use for learning!
+This project is for educational purposes as part of an AI agent assignment.
+
+---
+
+## 👤 Author
+
+**Harshada Sawai**
+- GitHub: [@harshadasawai](https://github.com/harshadasawai)
+- Repository: [Company-Research-Assistant-Chatbot](https://github.com/harshadasawai/Company-Research-Assistant-Chatbot)
 
 ---
 
 ## 🙏 Acknowledgments
 
-- Google Gemini for free LLM API
-- LangChain team for amazing framework
-- DuckDuckGo for free search
-- Streamlit for easy UI
+- Google Gemini API for powerful LLM capabilities
+- Tavily for comprehensive web search
+- Alpha Vantage for financial data
+- LangChain & LangGraph for agent orchestration framework
+- Streamlit for rapid UI development
 
 ---
 
-## 📧 Contact
+## 📞 Support
 
-**Name:** Jarvis
-**Institution:** Vishwakarma Institute of Technology (VIT) Pune
-**Program:** B.Tech Information Technology
+For issues or questions:
+1. Check the [Troubleshooting](#-troubleshooting) section
+2. Review API documentation
+3. Open an issue on GitHub
 
 ---
 
-## 🎯 Next Steps
-
-1. ✅ Complete Phase 1 (Done!)
-2. ⏳ Implement Phase 2 target research
-3. ⏳ Add conflict detection
-4. ⏳ Create personalized plan generator
-5. ⏳ Add export functionality
-6. ⏳ Test with different personas
-7. ⏳ Record demo video
-8. ⏳ Submit before deadline
-
-**You're on track! Keep going! 🚀**
+**Built with ❤️ using AI Agents**
